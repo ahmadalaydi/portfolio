@@ -1,19 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-
-/** 0 = full dark, 1 = full light. */
-export function applyThemeMix(t: number) {
-  const root = document.documentElement;
-  const light = t >= 0.5;
-  // Background stays in the dark band (0–35%) or light band (75–100%), never mid-grey,
-  // so text always has strong contrast against it.
-  const tb = light ? 0.75 + (t - 0.5) * 0.5 : t * 0.7;
-  root.style.setProperty("--t", t.toFixed(3));
-  root.style.setProperty("--tb", tb.toFixed(3));
-  root.style.setProperty("--ti", light ? "1" : "0");
-  root.dataset.theme = t >= 0.5 ? "light" : "dark";
-}
+import { applyThemeMix } from "@/lib/theme";
 
 /** Moon at t=0 that morphs into a sun at t=1. */
 function MorphIcon({ t }: { t: number }) {

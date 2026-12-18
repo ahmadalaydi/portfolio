@@ -3,8 +3,12 @@ import { Manrope, Outfit } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import { applyThemeMix } from "@/lib/theme";
 import { profile } from "@/lib/content";
 import "./globals.css";
+
+// Runs before first paint: restore the saved slider value (or the device preference).
+const themeScript = `try{var m=parseFloat(localStorage.getItem("themeMix"));if(!(m>=0&&m<=1)){var o=localStorage.getItem("theme");m=o==="light"?1:o==="dark"?0:matchMedia("(prefers-color-scheme: light)").matches?1:0}(${applyThemeMix.toString()})(m)}catch(e){}`;
 
 const outfit = Outfit({ subsets: ["latin"], variable: "--font-display", display: "swap" });
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-body", display: "swap" });
@@ -32,7 +36,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var m=parseFloat(localStorage.getItem("themeMix"));if(!(m>=0&&m<=1)){var o=localStorage.getItem("theme");m=o==="light"?1:o==="dark"?0:matchMedia("(prefers-color-scheme: light)").matches?1:0}var r=document.documentElement;var l=m>=0.5;r.style.setProperty("--t",String(m));r.style.setProperty("--tb",String(l?0.75+(m-0.5)*0.5:m*0.7));r.style.setProperty("--ti",l?"1":"0");r.dataset.theme=m>=0.5?"light":"dark"}catch(e){}`,
+            __html: themeScript,
           }}
         />
       </head>

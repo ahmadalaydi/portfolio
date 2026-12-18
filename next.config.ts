@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
   // Each page becomes folder/index.html, which every static host serves cleanly.
   trailingSlash: true,
   images: { unoptimized: true },
+  // `npm run dev` only: let phones on the same Wi-Fi load the dev scripts
+  // (otherwise the page shows but nothing is interactive, e.g. the theme slider).
+  allowedDevOrigins: ["10.*.*.*", "192.168.*.*", "172.*.*.*", "*.local"],
 };
 
 export default nextConfig;
