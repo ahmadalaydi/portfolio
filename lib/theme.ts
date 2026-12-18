@@ -44,6 +44,15 @@ export function applyThemeMix(t: number) {
   root.style.setProperty("--tb", tb.toFixed(3));
   root.style.setProperty("--ti", String(ti));
   root.style.setProperty("--shadow", "0 24px 60px rgba(0,0,0," + (0.32 - tb * 0.24).toFixed(3) + ")");
-  root.style.colorScheme = light ? "light" : "dark";
+  // "only" stops mobile browsers (Chrome auto-dark, Samsung Internet) from force-darkening the light theme.
+  root.style.colorScheme = light ? "only light" : "only dark";
+  // Match the phone's address-bar colour to the page.
+  let meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  if (!meta) {
+    meta = document.createElement("meta");
+    meta.name = "theme-color";
+    document.head.appendChild(meta);
+  }
+  meta.content = light ? "#ffffff" : "#06101a";
   root.dataset.theme = light ? "light" : "dark";
 }

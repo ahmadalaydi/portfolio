@@ -18,6 +18,16 @@ export function Header() {
   const pathname = usePathname();
   const [active, setActive] = useState<string>("top");
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  // Nav is clear at the top of the page and turns into frosted glass once you scroll.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   // Scroll-spy: highlight the nav entry of the section currently in view.
   useEffect(() => {
     if (pathname !== "/") return;
@@ -89,7 +99,7 @@ export function Header() {
   const themeButton = <ThemeSlider />;
 
   return (
-    <header className="site-header">
+    <header className={`site-header${scrolled || open ? " is-scrolled" : ""}`}>
       <div className="container header-bar">
         <Link className="logo" href="/#top" aria-label={`${profile.name} — home`}>
           <LogoMark className="logo-mark" />
