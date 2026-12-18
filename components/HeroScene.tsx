@@ -1,0 +1,115 @@
+export function HeroScene() {
+  return (
+    <div className="scene" aria-hidden="true">
+      <div className="scene-orb" />
+      <svg className="scene-traces" viewBox="0 0 640 560">
+        <g fill="none" stroke="rgba(110,210,235,.35)" strokeWidth="1.2">
+          <path d="M20 460 H180 V390 H300" />
+          <path d="M40 500 H240 V440 H420 V500 H620" />
+          <path d="M80 80 H200 V150 H320" />
+          <path d="M520 70 H600 V160" />
+          <path d="M430 500 H560 V430" />
+        </g>
+        <g fill="#7af3ff">
+          <circle cx="180" cy="390" r="3" />
+          <circle cx="300" cy="390" r="3" />
+          <circle cx="240" cy="440" r="3" />
+          <circle cx="420" cy="440" r="3" />
+          <circle cx="200" cy="150" r="3" />
+          <circle cx="560" cy="430" r="3" />
+        </g>
+      </svg>
+
+      <article className="chip chip-cluster">
+        <span className="chip-kicker">Microservices cluster</span>
+        <ClusterMini />
+      </article>
+
+      <article className="chip chip-bus">
+        <span className="chip-kicker">Event bus</span>
+        <strong>Kafka / RabbitMQ</strong>
+        <MiniSpark />
+      </article>
+
+      <div className="rig">
+        <svg className="cloud" viewBox="0 0 280 170">
+          <defs>
+            <filter id="cloudGlow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="5" result="b" />
+              <feMerge>
+                <feMergeNode in="b" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          <g filter="url(#cloudGlow)" fill="rgba(80,220,255,.08)" stroke="#9af6ff" strokeWidth="1.4">
+            <ellipse cx="140" cy="78" rx="62" ry="46" />
+            <ellipse cx="92" cy="92" rx="48" ry="36" />
+            <ellipse cx="188" cy="94" rx="50" ry="34" />
+          </g>
+          <g stroke="#b8fbff" strokeWidth="1" opacity=".8">
+            <path d="M70 96 108 70 140 96 176 68 214 98" fill="none" />
+            <path d="M108 70 116 112M140 96V124M176 68 168 116" fill="none" />
+          </g>
+          <g fill="#e8fdff">
+            <circle cx="108" cy="70" r="3.5" />
+            <circle cx="140" cy="96" r="3.5" />
+            <circle cx="176" cy="68" r="3.5" />
+            <circle cx="116" cy="112" r="3" />
+            <circle cx="168" cy="116" r="3" />
+          </g>
+        </svg>
+        <div className="rack">
+          {[0, 1, 2].map((unit) => (
+            <div className="unit" key={unit}>
+              <span className="bays">
+                <i />
+                <i />
+                <i />
+                <i />
+              </span>
+              <span className="vent" />
+              <span className="led" />
+            </div>
+          ))}
+        </div>
+        <div className="rig-shadow" />
+      </div>
+
+      <article className="chip chip-redis">
+        <span className="chip-kicker">Redis & distributed cache</span>
+        <div className="hit">
+          <span>Hit rate</span>
+          <strong>98.6%</strong>
+        </div>
+        <div className="hit-bar" />
+      </article>
+
+      <ul className="status-row">
+        <li><i className="dot dot-live" /> Active</li>
+        <li><i className="dot" /> Scalable</li>
+        <li><i className="dot" /> Secure</li>
+        <li><i className="dot" /> Sub-50ms</li>
+      </ul>
+    </div>
+  );
+}
+
+function ClusterMini() {
+  return (
+    <svg viewBox="0 0 120 56" className="mini-cluster">
+      <path d="M18 28h28M74 28h28M60 16v24" stroke="#7eefff" strokeWidth="1.4" />
+      <rect x="4" y="16" width="22" height="24" rx="5" fill="none" stroke="#7eefff" />
+      <circle cx="60" cy="28" r="10" fill="none" stroke="#9af7ff" />
+      <rect x="94" y="16" width="22" height="24" rx="5" fill="none" stroke="#7eefff" />
+    </svg>
+  );
+}
+
+function MiniSpark() {
+  return (
+    <svg viewBox="0 0 140 36" className="mini-spark">
+      <path d="M2 28 C 24 26, 32 10, 52 12 S 84 30, 138 6" fill="none" stroke="#8ef6ff" strokeWidth="2" />
+    </svg>
+  );
+}
