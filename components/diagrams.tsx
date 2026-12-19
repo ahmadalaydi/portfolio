@@ -6,8 +6,12 @@ export function Sparkline({ trend = "up" }: { trend?: "up" | "down" }) {
 
   return (
     <svg className="spark" viewBox="0 0 240 112" role="img" aria-label={trend === "down" ? "Latency falling over time" : "Throughput rising over time"}>
+      <g className="spark-grid">
+        <path d="M2 28 H238 M2 56 H238 M2 84 H238" />
+      </g>
       <path d={`${d} V112 H2 Z`} className="spark-fill" />
       <path d={d} className="spark-line" />
+      <circle className="spark-end" cx="236" cy={trend === "down" ? 98 : 10} r="4" />
     </svg>
   );
 }
@@ -35,15 +39,11 @@ export function GatewayDiagram() {
   return (
     <svg className="gateway" viewBox="0 0 640 280" role="img" aria-label="Clients publish through microservices into Kafka. Redis caches reads. .NET services run on Kubernetes.">
       <defs>
-        <linearGradient id="wire" x1="0" y1="0" x2="1" y2="0">
-          <stop stopColor="#146684" />
-          <stop offset="1" stopColor="#79f3ff" />
-        </linearGradient>
         <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-          <path d="M0 0 L7 3 L0 6 Z" fill="#8cf6ff" />
+          <path className="g-arrow" d="M0 0 L7 3 L0 6 Z" />
         </marker>
       </defs>
-      <g fill="none" stroke="url(#wire)" strokeWidth="1.6" markerEnd="url(#arrow)">
+      <g className="g-wire" markerEnd="url(#arrow)">
         <path d="M128 124 H168" />
         <path d="M292 108 H338" />
         <path d="M452 112 H486" />

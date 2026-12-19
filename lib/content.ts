@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Edit this file before you publish.
  * Swap the example email and social links for your real ones.
  */
@@ -39,7 +39,9 @@ export const heroTags = [
   "Performance Optimization",
 ];
 
-export const pillars = [
+export type PillarIcon = "nodes" | "cloud" | "chart" | "shield";
+
+export const pillars: { title: string; body: string; icon: PillarIcon }[] = [
   {
     title: "Distributed Architecture",
     body: "Split workloads into services with CQRS and event sourcing so each path can scale on its own.",
@@ -60,7 +62,7 @@ export const pillars = [
     body: "Zero-trust service identity, encryption in transit and at rest, and tight runtime defaults.",
     icon: "shield",
   },
-] as const;
+];
 
 export const blueprintNodes = [
   { title: "API Gateway", detail: "Auth, routing, and backpressure" },
@@ -70,16 +72,16 @@ export const blueprintNodes = [
   { title: "System of Record", detail: "PostgreSQL for durable state" },
 ];
 
-export const filters = [
+export type FilterId = "all" | "distributed-net" | "microservices" | "event-driven" | "cloud-native" | "performance";
+
+export const filters: { id: FilterId; label: string }[] = [
   { id: "all", label: "All Systems" },
   { id: "distributed-net", label: "Distributed .NET" },
   { id: "microservices", label: "Microservices" },
   { id: "event-driven", label: "Event-Driven" },
   { id: "cloud-native", label: "Cloud-Native" },
   { id: "performance", label: "Performance" },
-] as const;
-
-export type FilterId = (typeof filters)[number]["id"];
+];
 
 export type CaseStudy = {
   id: string;
@@ -217,3 +219,22 @@ export const milestones = [
     body: "Built enterprise .NET backend services, data access layers, and caching in front of busy read models.",
   },
 ];
+
+export type StackItem = { name: string; icon?: string; tile?: string; mark: string; color: string };
+
+/** Everything the page shows, for one language. lib/content.ar.ts mirrors this shape. */
+export const contentEn = {
+  profile,
+  nav,
+  heroStats,
+  heroTags,
+  pillars,
+  blueprintNodes,
+  filters,
+  caseStudies,
+  stackGroups: stackGroups as { title: string; items: StackItem[] }[],
+  principles,
+  milestones,
+};
+
+export type Content = typeof contentEn;

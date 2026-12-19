@@ -1,6 +1,12 @@
+"use client";
+
+import { useLang } from "./LanguageProvider";
+
 export function HeroScene() {
+  const { t } = useLang();
   return (
-    <div className="scene" aria-hidden="true">
+    // Illustration keeps a left-to-right layout in both languages.
+    <div className="scene" aria-hidden="true" dir="ltr">
       <div className="scene-orb" />
       <svg className="scene-traces" viewBox="0 0 640 560">
         {/* Static circuit lines, plus a dashed copy on top that "flows" along them */}
@@ -29,12 +35,12 @@ export function HeroScene() {
       </svg>
 
       <article className="chip chip-cluster">
-        <span className="chip-kicker">Microservices cluster</span>
+        <span className="chip-kicker">{t.sceneCluster}</span>
         <ClusterMini />
       </article>
 
       <article className="chip chip-bus">
-        <span className="chip-kicker">Event bus</span>
+        <span className="chip-kicker">{t.sceneBus}</span>
         <strong>Kafka / RabbitMQ</strong>
         <MiniSpark />
       </article>
@@ -85,9 +91,9 @@ export function HeroScene() {
       </div>
 
       <article className="chip chip-redis">
-        <span className="chip-kicker">Redis & distributed cache</span>
+        <span className="chip-kicker">{t.sceneCache}</span>
         <div className="hit">
-          <span>Hit rate</span>
+          <span>{t.sceneHitRate}</span>
           <strong>98.6%</strong>
         </div>
         <div className="hit-track">
@@ -96,10 +102,11 @@ export function HeroScene() {
       </article>
 
       <ul className="status-row">
-        <li><i className="dot dot-live" /> Active</li>
-        <li><i className="dot" /> Scalable</li>
-        <li><i className="dot" /> Secure</li>
-        <li><i className="dot" /> Sub-50ms</li>
+        {t.sceneStatus.map((label, i) => (
+          <li key={i}>
+            <i className={i === 0 ? "dot dot-live" : "dot"} /> {label}
+          </li>
+        ))}
       </ul>
     </div>
   );

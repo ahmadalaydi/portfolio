@@ -11,12 +11,12 @@
   --p: calc(var(--tb) * 100%);
   --pi: calc(var(--ti) * 100%);
 
-  --bg-dark: #06101a;            --bg-light: #ffffff;
+  --bg-dark: #06101a;            --bg-light: #f1f6fa;
   --bg-raise-dark: rgba(10, 24, 38, 0.82);   --bg-raise-light: rgba(245, 250, 255, 0.95);
   --ink-dark: #f3f8fb;           --ink-light: #0d1b28;
-  --muted-dark: #9aafbf;         --muted-light: #5a7a8f;
-  --cyan-dark: #7af3ff;          --cyan-light: #0088cc;
-  --cyan-deep-dark: #14b4d4;     --cyan-deep-light: #0066aa;
+  --muted-dark: #9aafbf;         --muted-light: #466074;
+  --cyan-dark: #7af3ff;          --cyan-light: #006ca8;
+  --cyan-deep-dark: #14b4d4;     --cyan-deep-light: #005891;
   --line-dark: rgba(130, 210, 235, 0.18);    --line-light: rgba(0, 100, 180, 0.12);
   --line-strong-dark: rgba(140, 230, 255, 0.45); --line-strong-light: rgba(0, 100, 180, 0.28);
   --glow-a-dark: rgba(22, 130, 180, 0.28);   --glow-a-light: rgba(100, 180, 220, 0.12);
@@ -1410,3 +1410,210 @@ html[data-theme="light"] .status-row li {
 }
 html[data-theme="light"] .dot { background: #0088cc; }
 html[data-theme="light"] .dot-live { background: #12b35c; box-shadow: 0 0 8px rgba(18, 179, 92, .7); }
+
+/* ───────────── Language (EN / AR) ───────────── */
+.lang-toggle {
+  min-width: 40px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background .2s ease, transform .2s ease, border-color .2s ease;
+}
+.lang-toggle:hover { background: color-mix(in srgb, var(--cyan) 14%, transparent); border-color: var(--cyan); transform: translateY(-1px); }
+.lang-toggle:lang(ar) { font-family: var(--font-arabic), sans-serif; font-size: 16px; }
+.header-cta { align-items: center; }
+
+/* Arabic visitors: hide the English pre-render until the Arabic text is in
+   (LanguageProvider removes the class). Fail-safe: show anyway after 1.5s. */
+html.lang-pending body { opacity: 0; animation: lang-reveal 0s 1.5s forwards; }
+@keyframes lang-reveal { to { opacity: 1; } }
+
+/* Arabic typography */
+html[lang="ar"] body,
+html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3,
+html[lang="ar"] .logo-name, html[lang="ar"] .stats dd, html[lang="ar"] .metric-row dd {
+  font-family: var(--font-arabic), "Segoe UI", Tahoma, sans-serif;
+}
+/* Letter-spacing and uppercase break Arabic letter joining */
+html[lang="ar"] *, html[lang="ar"] *::before, html[lang="ar"] *::after { letter-spacing: 0 !important; }
+html[lang="ar"] .eyebrow, html[lang="ar"] .logo-role, html[lang="ar"] .badge { text-transform: none; }
+html[lang="ar"] .hero-copy h1 { line-height: 1.25; }
+html[lang="ar"] .section-head h2, html[lang="ar"] .section-head h1 { line-height: 1.35; }
+html[lang="ar"] .lede, html[lang="ar"] .pillar p, html[lang="ar"] .study-card p, html[lang="ar"] .timeline p { line-height: 1.85; }
+
+/* Right-to-left layout fixes */
+[dir="rtl"] .logo { margin-right: 0; margin-left: auto; }
+[dir="rtl"] .section-head.left { text-align: right; margin-left: auto; margin-right: 0; }
+[dir="rtl"] .projects-section .filter-status { text-align: right; }
+[dir="rtl"] .timeline li { padding: 0 36px 28px 0; }
+[dir="rtl"] .timeline li::before { left: auto; right: 4px; }
+[dir="rtl"] .timeline li::after { left: auto; right: 0; }
+[dir="rtl"] .blueprint-flow li:not(:last-child)::after { right: auto; left: -8px; }
+[dir="rtl"] .cv-list, [dir="rtl"] .cv-stack { padding-left: 0; padding-right: 18px; }
+[dir="rtl"] .skip-link { left: auto; right: 16px; }
+/* Arrows point the reading direction */
+[dir="rtl"] .btn svg, [dir="rtl"] .text-link svg { transform: scaleX(-1); }
+[dir="rtl"] .btn:hover svg, [dir="rtl"] .text-link:hover svg { transform: scaleX(-1) translateX(4px); }
+[dir="rtl"] .eyebrow svg, [dir="rtl"] .btn svg:first-child:not(:last-child) { transform: none; }
+[dir="rtl"] .stack-card li:hover span:last-child { translate: -3px 0; }
+
+/* ───────────── Light theme: text contrast (WCAG AA, 4.5:1 for body text) ───────────── */
+html[data-theme="light"] .desktop-nav a { color: #2e4556; }
+html[data-theme="light"] .desktop-nav a[aria-current="page"] { color: #0d1b28; }
+html[data-theme="light"] .logo-role { color: #466074; }
+html[data-theme="light"] .hero-role { color: #2f5584; }
+html[data-theme="light"] .eyebrow, html[data-theme="light"] .chip-kicker { color: #005891; }
+html[data-theme="light"] .btn-primary,
+html[data-theme="light"] .filter.is-active {
+  background: linear-gradient(180deg, #006ca8, #005286);
+  color: #ffffff;
+}
+html[data-theme="light"] .badge { background: #006ca8; color: #ffffff; }
+html[data-theme="light"] .form-status.is-ok { color: #0b6e3a; }
+html[data-theme="light"] .form-status.is-error { color: #b3261e; }
+html[data-theme="light"] .hit strong { color: #0b6e3a; }
+html[data-theme="light"] .cat-tags li { color: #466074; }
+html[data-theme="light"] .cat-tags li.is-match { color: #005891; border-color: #006ca8; background: rgba(0, 108, 168, .08); }
+html[data-theme="light"] .filter-count { background: rgba(0, 88, 145, .12); }
+html[data-theme="light"] .filter.is-active .filter-count { background: rgba(0, 0, 0, .25); }
+html[data-theme="light"] .accent { background-image: linear-gradient(90deg, #00507f, #006ca8 55%, #0a84c6); }
+html[data-theme="light"] .lang-toggle { color: #0d1b28; border-color: rgba(0, 88, 145, .35); }
+/* Contact box sits on a cyan glow: brighter description text in the dark theme */
+html:not([data-theme="light"]) .contact-banner .lede { color: #c3d3de; }
+
+/* Mixed Arabic/English snippets: each one takes its direction from its own first
+   letter, so ".NET" stays ".NET" in Arabic and Arabic labels read right-to-left
+   inside the left-to-right illustration. */
+.tag-row li, .cat-tags li, .status-row li, .chip-kicker, .hit span, .logo-role,
+.metric-row dd, .metric-row dt, .stack-card li span, .cv-stack li, .filter, .blueprint-flow strong, .blueprint-flow em {
+  unicode-bidi: plaintext;
+}
+.status-row li { direction: ltr; }
+[dir="rtl"] .chip-kicker, [dir="rtl"] .hit span { text-align: start; }
+
+/* Keep the hidden "Skip to content" link fully off-screen until focused */
+.skip-link { top: 0; transform: translateY(-250%); transition: transform .2s ease; }
+.skip-link:focus { top: 12px; transform: none; }
+
+/* Logo text stays on one line; on small phones show just the name */
+.logo-name, .logo-role { white-space: nowrap; }
+@media (max-width: 480px) {
+  .logo-role { display: none; }
+  .header-bar { gap: 10px; }
+}
+
+/* ───────────── Light theme: surface contrast ───────────── */
+/* Scrolled nav: solid enough that page text behind it can't clash with the links */
+.site-header.is-scrolled { background: rgba(8, 22, 38, 0.95); }
+html[data-theme="light"] .site-header.is-scrolled {
+  background: rgba(255, 255, 255, 0.98);
+  border-color: rgba(0, 80, 140, 0.18);
+}
+
+/* White cards that stand off the tinted page */
+html[data-theme="light"] .panel {
+  background: #ffffff;
+  border: 1px solid rgba(0, 80, 140, 0.16);
+  box-shadow: 0 1px 2px rgba(16, 42, 67, 0.06), 0 12px 32px rgba(16, 42, 67, 0.08);
+}
+html[data-theme="light"] .pillar:hover, html[data-theme="light"] .stack-card:hover,
+html[data-theme="light"] .study-card:hover, html[data-theme="light"] .blueprint-detail article:hover {
+  border-color: rgba(0, 108, 168, 0.45);
+  box-shadow: 0 2px 4px rgba(16, 42, 67, 0.06), 0 18px 40px rgba(0, 90, 150, 0.14);
+}
+
+/* Architecture steps: tinted inner cards, bold numbers, visible connectors */
+html[data-theme="light"] .blueprint-flow li {
+  background: #f4f8fb;
+  border: 1px solid rgba(0, 80, 140, 0.18);
+}
+html[data-theme="light"] .blueprint-flow li span { color: #005891; font-weight: 800; }
+.blueprint-flow li span { font-weight: 700; }
+html[data-theme="light"] .blueprint-flow li:not(:last-child)::after { background: #006ca8; height: 3px; }
+html[data-theme="light"] .blueprint-readout div { border-top: 1px solid rgba(0, 80, 140, 0.2); }
+
+/* Project diagram box */
+html[data-theme="light"] .study-visual {
+  background: #f1f6fa;
+  border: 1px solid rgba(0, 80, 140, 0.16);
+}
+html[data-theme="light"] .metric-row { border-top: 1px solid rgba(0, 80, 140, 0.12); padding-top: 12px; }
+
+/* Other light surfaces that sat on white */
+html[data-theme="light"] .tag-row li, html[data-theme="light"] .filter {
+  background: #ffffff;
+  border-color: rgba(0, 80, 140, 0.2);
+}
+html[data-theme="light"] .contact-banner {
+  background: radial-gradient(500px 180px at 15% 0%, rgba(0, 108, 168, 0.08), transparent 60%), #ffffff;
+  border: 1px solid rgba(0, 80, 140, 0.16);
+  box-shadow: 0 12px 32px rgba(16, 42, 67, 0.08);
+}
+html[data-theme="light"] .field { background: #f4f8fb; border-color: rgba(0, 80, 140, 0.2); }
+html[data-theme="light"] .site-header.is-scrolled {
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+
+/* Contact: one clear primary action, alternatives grouped separately */
+.contact-submit { width: 100%; min-height: 50px; font-size: 16px; }
+.contact-alt { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--line); }
+.contact-alt-label { color: var(--muted); font-size: 14px; font-weight: 600; margin-bottom: 10px; }
+.contact-alt .icon-btn { min-height: 40px; font-size: 14px; }
+html[data-theme="light"] .contact-alt .icon-btn { background: #f4f8fb; border-color: rgba(0, 80, 140, .2); }
+/* Phones: form first, then the alternatives */
+@media (max-width: 720px) {
+  .contact-banner { display: flex; flex-direction: column; gap: 0; align-items: stretch; }
+  .contact-banner .eyebrow { align-self: flex-start; }
+  .contact-banner > div:first-child { display: contents; }
+  .contact-banner .contact-form { order: 1; margin-top: 20px; }
+  .contact-banner .contact-alt { order: 2; }
+}
+
+/* ───────────── Project diagrams: equal size + readable in both themes ───────────── */
+.study-visual { height: 230px; min-height: 0; padding: 14px; }
+.study-visual > svg { width: 100%; height: 100%; display: block; }
+.cluster-glyph { width: 100%; height: 100%; }
+
+.g-wire { fill: none; stroke: #4fd8f0; stroke-width: 2; }
+.g-arrow { fill: #8cf6ff; }
+.spark-grid path { stroke: rgba(130, 210, 235, 0.14); stroke-width: 1; stroke-dasharray: 3 5; }
+.spark-end { fill: #8ef6ff; stroke: #07131c; stroke-width: 2; }
+
+html[data-theme="light"] .g-wire { stroke: #006ca8; }
+html[data-theme="light"] .g-arrow { fill: #006ca8; }
+html[data-theme="light"] .g-node rect { fill: #ffffff; stroke: rgba(0, 80, 140, 0.35); stroke-width: 1.2; }
+html[data-theme="light"] .g-node-hot rect { stroke: #006ca8; stroke-width: 1.8; }
+html[data-theme="light"] .gateway text { fill: #0d1b28; font-weight: 600; }
+html[data-theme="light"] .gateway .g-sub { fill: #466074; font-weight: 500; }
+html[data-theme="light"] .g-dot { fill: #006ca8; }
+html[data-theme="light"] .spark-line { stroke: #006ca8; stroke-width: 3; }
+html[data-theme="light"] .spark-fill { fill: rgba(0, 108, 168, 0.14); }
+html[data-theme="light"] .spark-grid path { stroke: rgba(0, 80, 140, 0.15); }
+html[data-theme="light"] .spark-end { fill: #006ca8; stroke: #ffffff; }
+html[data-theme="light"] .glyph-lines { stroke: #4d8fbd; stroke-width: 1.6; }
+html[data-theme="light"] .glyph-nodes { fill: #ffffff; stroke: #006ca8; stroke-width: 2; }
+
+/* RTL: keep metric/stat values under their labels (plaintext bidi would push Latin values left) */
+html[dir="rtl"] .metric-row dt, html[dir="rtl"] .metric-row dd,
+html[dir="rtl"] .stats dt, html[dir="rtl"] .stats dd,
+html[dir="rtl"] .blueprint-flow strong, html[dir="rtl"] .blueprint-flow em { text-align: right; }
+html[dir="rtl"] .blueprint-readout dt, html[dir="rtl"] .blueprint-readout dd { text-align: right; }
+
+/* Theme toggle button */
+.theme-toggle {
+  display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0;
+  border-radius: 50%; border: 1px solid var(--line); background: var(--surface, rgba(127,127,127,.08));
+  cursor: pointer; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.theme-toggle:hover { transform: translateY(-1px); border-color: var(--cyan); box-shadow: 0 4px 14px rgba(0, 108, 168, .18); }
+.theme-toggle:active { transform: scale(.94); }
+.theme-toggle:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.theme-toggle svg { width: 22px; height: 22px; display: block; }
+html[data-theme="light"] .theme-toggle { background: #fff; border-color: rgba(0, 80, 140, .2); }

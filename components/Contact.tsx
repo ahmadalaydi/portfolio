@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { profile } from "@/lib/content";
+import { useLang } from "./LanguageProvider";
 import { IconCopy, IconLinkedIn, IconMail } from "./icons";
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -12,6 +12,8 @@ type Status = "idle" | "sending" | "sent" | "error";
  * Only works on the deployed Netlify site, not on `npm run dev`.
  */
 export function Contact() {
+  const { c, t } = useLang();
+  const profile = c.profile;
   const [copied, setCopied] = useState(false);
   const [note, setNote] = useState("");
   const [status, setStatus] = useState<Status>("idle");
@@ -53,18 +55,27 @@ export function Contact() {
     }
   }
 
-  const mailto = `mailto:${profile.email}?subject=${encodeURIComponent("Architecture consult")}&body=${encodeURIComponent(note)}`;
+  const mailto = `mailto:${profile.email}?subject=${encodeURIComponent(t.mailSubject)}&body=${encodeURIComponent(note)}`;
 
   return (
     <section id="contact" className="section">
       <div className="container">
         <div className="contact-banner">
           <div>
-            <p className="eyebrow">Next system</p>
-            <h2>Let&apos;s architect your next scalable system</h2>
-            <p className="lede">
-              Share a workload, a latency target, or a migration you are planning. I&apos;ll reply by email.
-            </p>
+            <p className="eyebrow">{t.contactEyebrow}</p>
+            <h2>{t.contactTitle}</h2>
+            <p className="lede">{t.contactLede}</p>
+            <div className="contact-alt">
+              <p className="contact-alt-label">{t.orReach}</p>
+              <div className="contact-actions">
+                <a className="icon-btn" href={profile.linkedin} target="_blank" rel="noreferrer">
+                  <IconLinkedIn /> <span>LinkedIn</span>
+                </a>
+                <button className="icon-btn" type="button" onClick={copyEmail} aria-live="polite">
+                  <IconCopy /> <span>{copied ? t.copied : t.copyEmail}</span>
+                </button>
+              </div>
+            </div>
           </div>
           <form className="contact-form" onSubmit={send} name="contact">
             <p hidden>
@@ -73,17 +84,17 @@ export function Contact() {
               </label>
             </p>
             <label className="field">
-              <span className="sr-only">Your email</span>
+              <span className="sr-only">{t.yourEmail}</span>
               <IconMail />
-              <input name="email" type="email" required placeholder="Enter your email" autoComplete="email" />
+              <input name="email" type="email" required placeholder={t.emailPlaceholder} autoComplete="email" />
             </label>
             <label className="field field-note">
-              <span className="sr-only">Message</span>
+              <span className="sr-only">{t.message}</span>
               <textarea
                 name="message"
                 rows={3}
                 required
-                placeholder="What system are you scaling?"
+                placeholder={t.messagePlaceholder}
                 value={note}
                 onChange={(event) => {
                   setNote(event.target.value);
@@ -91,22 +102,16 @@ export function Contact() {
                 }}
               />
             </label>
-            <div className="contact-actions">
-              <button className="btn btn-primary" type="submit" disabled={status === "sending"}>
-                {status === "sending" ? "Sending…" : "Send"}
-              </button>
-              <a className="icon-btn" href={profile.linkedin} target="_blank" rel="noreferrer">
-                <IconLinkedIn /> <span>LinkedIn</span>
-              </a>
-              <button className="icon-btn" type="button" onClick={copyEmail}>
-                <IconCopy /> <span>{copied ? "Copied" : "Copy email"}</span>
-              </button>
-            </div>
+            <button className="btn btn-primary contact-submit" type="submit" disabled={status === "sending"}>
+              {status === "sending" ? t.sending : t.send}
+            </button>
             <p className={`form-status${status === "sent" ? " is-ok" : status === "error" ? " is-error" : ""}`} role="status" aria-live="polite">
-              {status === "sent" && "Thanks! Your message was sent. I'll get back to you soon."}
+              {status === "sent" && t.sent}
               {status === "error" && (
                 <>
-                  Couldn&apos;t send right now. Please <a href={mailto}>email me directly</a> instead.
+                  {t.errorBefore}
+                  <a href={mailto}>{t.errorLink}</a>
+                  {t.errorAfter}
                 </>
               )}
             </p>

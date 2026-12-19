@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { applyThemeMix } from "@/lib/theme";
+import { useLang } from "./LanguageProvider";
 
 /** Moon at t=0 that morphs into a sun at t=1. */
 function MorphIcon({ t }: { t: number }) {
@@ -53,70 +54,57 @@ function MorphIcon({ t }: { t: number }) {
   );
 }
 
+/** Theme toggle button: animates the moon/sun morph and the page colours between dark and light. */
 export function ThemeSlider() {
+  const { t: s } = useLang();
   const [t, setT] = useState(0);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const dragging = useRef(false);
+  const frame = useRef(0);
 
   useEffect(() => {
     const v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--t"));
-    setT(Number.isFinite(v) ? v : 0);
+    setT(Number.isFinite(v) ? Math.round(v) : 0);
     const sync = (e: Event) => setT((e as CustomEvent<number>).detail);
     window.addEventListener("thememix", sync);
-    return () => window.removeEventListener("thememix", sync);
+    return () => {
+      window.removeEventListener("thememix", sync);
+      cancelAnimationFrame(frame.current);
+    };
   }, []);
 
-  const update = useCallback((next: number) => {
-    const v = Math.min(1, Math.max(0, next));
+  const apply = useCallback((v: number) => {
     setT(v);
     applyThemeMix(v);
     window.dispatchEvent(new CustomEvent("thememix", { detail: v }));
-    try {
-      localStorage.setItem("themeMix", String(v));
-    } catch {}
   }, []);
 
-  const fromPointer = (clientX: number) => {
-    const rect = trackRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    const thumb = 30;
-    update((clientX - rect.left - thumb / 2) / (rect.width - thumb));
+  const toggle = () => {
+    const from = t;
+    const to = t >= 0.5 ? 0 : 1;
+    try {
+      localStorage.setItem("themeMix", String(to));
+    } catch {}
+    cancelAnimationFrame(frame.current);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return apply(to);
+    const start = performance.now();
+    const step = (now: number) => {
+      const p = Math.min(1, (now - start) / 450);
+      const eased = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      apply(from + (to - from) * eased);
+      if (p < 1) frame.current = requestAnimationFrame(step);
+    };
+    frame.current = requestAnimationFrame(step);
   };
 
+  const isLight = t >= 0.5;
   return (
-    <div
-      ref={trackRef}
-      className="theme-slider"
-      role="slider"
-      tabIndex={0}
-      aria-label="Theme: dark to light"
-      aria-valuemin={0}
-      aria-valuemax={100}
-      aria-valuenow={Math.round(t * 100)}
-      aria-valuetext={t < 0.5 ? `Dark (${Math.round(t * 100)}% light)` : `Light (${Math.round(t * 100)}%)`}
-      onPointerDown={(e) => {
-        dragging.current = true;
-        e.currentTarget.setPointerCapture(e.pointerId);
-        fromPointer(e.clientX);
-      }}
-      onPointerMove={(e) => dragging.current && fromPointer(e.clientX)}
-      onPointerUp={() => (dragging.current = false)}
-      onPointerCancel={() => (dragging.current = false)}
-      onKeyDown={(e) => {
-        const step = e.shiftKey ? 0.25 : 0.05;
-        if (e.key === "ArrowRight" || e.key === "ArrowUp") update(t + step);
-        else if (e.key === "ArrowLeft" || e.key === "ArrowDown") update(t - step);
-        else if (e.key === "Home") update(0);
-        else if (e.key === "End") update(1);
-        else return;
-        e.preventDefault();
-      }}
-      style={{ ["--pos" as string]: t }}
+    <button
+      type="button"
+      className="theme-toggle"
+      onClick={toggle}
+      aria-label={`${s.themeLabel}: ${isLight ? s.themeLight : s.themeDark}`}
+      aria-pressed={isLight}
     >
-      <span className="theme-slider-fill" />
-      <span className="theme-slider-thumb">
-        <MorphIcon t={t} />
-      </span>
-    </div>
+      <MorphIcon t={t} />
+    </button>
   );
 }

@@ -10,12 +10,12 @@
 export function applyThemeMix(t: number) {
   // [dark, light] pairs as [r, g, b, a]
   const palette: Record<string, [number[], number[]]> = {
-    "--bg": [[6, 16, 26, 1], [255, 255, 255, 1]],
+    "--bg": [[6, 16, 26, 1], [241, 246, 250, 1]],
     "--bg-raise": [[10, 24, 38, 0.82], [245, 250, 255, 0.95]],
     "--ink": [[243, 248, 251, 1], [13, 27, 40, 1]],
-    "--muted": [[154, 175, 191, 1], [90, 122, 143, 1]],
-    "--cyan": [[122, 243, 255, 1], [0, 136, 204, 1]],
-    "--cyan-deep": [[20, 180, 212, 1], [0, 102, 170, 1]],
+    "--muted": [[154, 175, 191, 1], [70, 96, 116, 1]],
+    "--cyan": [[122, 243, 255, 1], [0, 108, 168, 1]],
+    "--cyan-deep": [[20, 180, 212, 1], [0, 88, 145, 1]],
     "--line": [[130, 210, 235, 0.18], [0, 100, 180, 0.12]],
     "--line-strong": [[140, 230, 255, 0.45], [0, 100, 180, 0.28]],
     "--glow-a": [[22, 130, 180, 0.28], [100, 180, 220, 0.12]],
@@ -26,8 +26,8 @@ export function applyThemeMix(t: number) {
 
   const v = Math.min(1, Math.max(0, t));
   const light = v >= 0.5;
-  // Surfaces blend, but skip the mid-grey band (dark 0–35%, light 75–100%).
-  const tb = light ? 0.75 + (v - 0.5) * 0.5 : v * 0.7;
+  // Surfaces blend, but skip the mid-grey band (dark 0–15%, light 90–100%) so text keeps AA contrast.
+  const tb = light ? 0.9 + (v - 0.5) * 0.2 : v * 0.3;
   const ti = light ? 1 : 0;
 
   const root = document.documentElement;
@@ -53,6 +53,6 @@ export function applyThemeMix(t: number) {
     meta.name = "theme-color";
     document.head.appendChild(meta);
   }
-  meta.content = light ? "#ffffff" : "#06101a";
+  meta.content = light ? "#f1f6fa" : "#06101a";
   root.dataset.theme = light ? "light" : "dark";
 }

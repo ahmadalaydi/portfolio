@@ -1,5 +1,8 @@
-import { blueprintNodes, heroStats, heroTags, milestones, pillars, profile, stackGroups } from "@/lib/content";
+"use client";
+
+import { textDir } from "@/lib/dir";
 import { HeroScene } from "./HeroScene";
+import { useLang } from "./LanguageProvider";
 import { TechIcon } from "./TechIcon";
 import { IconArrow, IconBolt, IconChart, IconCloud, IconNodes, IconShield } from "./icons";
 
@@ -11,36 +14,40 @@ const pillarIcons = {
 };
 
 export function Hero() {
+  const { c, t } = useLang();
+  const [first, ...rest] = c.profile.name.split(" ");
   return (
     <section id="top" className="hero">
       <div className="container hero-grid">
         <div className="hero-copy">
           <p className="eyebrow">
-            <IconBolt /> {profile.eyebrow}
+            <IconBolt /> {c.profile.eyebrow}
           </p>
           <h1>
-            Ahmad <span className="accent">Alaydi</span>
+            {first} <span className="accent">{rest.join(" ")}</span>
           </h1>
-          <p className="hero-role">{profile.role}</p>
+          <p className="hero-role">{c.profile.role}</p>
           <ul className="tag-row">
-            {heroTags.map((tag) => (
-              <li key={tag}>{tag}</li>
+            {c.heroTags.map((tag) => (
+              <li key={tag} dir={textDir(tag)}>
+                {tag}
+              </li>
             ))}
           </ul>
-          <p className="lede">{profile.summary}</p>
+          <p className="lede">{c.profile.summary}</p>
           <div className="hero-actions">
             <a className="btn btn-primary" href="#architecture">
-              Explore Architecture <IconArrow />
+              {t.exploreArchitecture} <IconArrow />
             </a>
             <a className="btn btn-ghost" href="#projects">
-              View Case Studies
+              {t.viewCaseStudies}
             </a>
           </div>
           <dl className="stats">
-            {heroStats.map((stat) => (
-              <div key={stat.label}>
+            {c.heroStats.map((stat) => (
+              <div key={stat.value}>
                 <dt>{stat.label}</dt>
-                <dd>{stat.value}</dd>
+                <dd dir="ltr">{stat.value}</dd>
               </div>
             ))}
           </dl>
@@ -52,18 +59,19 @@ export function Hero() {
 }
 
 export function Pillars() {
+  const { c, t } = useLang();
   return (
     <section className="section" id="methodology">
       <div className="container">
         <header className="section-head">
-          <h2>Architectural pillars & methodology</h2>
-          <p className="lede">How the systems are shaped before a line of infrastructure is committed.</p>
+          <h2>{t.pillarsTitle}</h2>
+          <p className="lede">{t.pillarsLede}</p>
         </header>
         <div className="pillar-grid">
-          {pillars.map((pillar) => {
+          {c.pillars.map((pillar) => {
             const Icon = pillarIcons[pillar.icon];
             return (
-              <article key={pillar.title} className="panel pillar">
+              <article key={pillar.icon} className="panel pillar">
                 <span className="pillar-icon">
                   <Icon />
                 </span>
@@ -79,20 +87,19 @@ export function Pillars() {
 }
 
 export function Architecture() {
+  const { c, t } = useLang();
   return (
     <section className="section" id="architecture">
       <div className="container">
         <header className="section-head">
-          <p className="eyebrow">Blueprints</p>
-          <h2>System architecture & blueprints</h2>
-          <p className="lede">
-            Requests pass a gateway, land on stateless .NET services, and fan out through an event bus. Redis keeps hot reads close. PostgreSQL keeps the record.
-          </p>
+          <p className="eyebrow">{t.blueprintsEyebrow}</p>
+          <h2>{t.architectureTitle}</h2>
+          <p className="lede">{t.architectureLede}</p>
         </header>
         <div className="panel blueprint">
           <ol className="blueprint-flow">
-            {blueprintNodes.map((node, index) => (
-              <li key={node.title}>
+            {c.blueprintNodes.map((node, index) => (
+              <li key={index}>
                 <span>0{index + 1}</span>
                 <strong>{node.title}</strong>
                 <em>{node.detail}</em>
@@ -101,16 +108,16 @@ export function Architecture() {
           </ol>
           <dl className="blueprint-readout">
             <div>
-              <dt>Uptime target</dt>
-              <dd>99.99%</dd>
+              <dt>{t.uptimeTarget}</dt>
+              <dd dir="ltr">99.99%</dd>
             </div>
             <div>
-              <dt>Throughput</dt>
-              <dd>12,000 tx/s</dd>
+              <dt>{t.throughput}</dt>
+              <dd dir="ltr">12,000 tx/s</dd>
             </div>
             <div>
-              <dt>Patterns</dt>
-              <dd>CQRS · Event sourcing</dd>
+              <dt>{t.patterns}</dt>
+              <dd>{t.patternsValue}</dd>
             </div>
           </dl>
         </div>
@@ -120,22 +127,23 @@ export function Architecture() {
 }
 
 export function Stack() {
+  const { c, t } = useLang();
   return (
     <section className="section" id="stack">
       <div className="container">
         <header className="section-head">
-          <h2>Core engineering stack & ecosystem</h2>
-          <p className="lede">The tools used to build, ship, and operate the systems on this site.</p>
+          <h2>{t.stackTitle}</h2>
+          <p className="lede">{t.stackLede}</p>
         </header>
         <div className="stack-grid">
-          {stackGroups.map((group) => (
-            <article key={group.title} className="panel stack-card">
+          {c.stackGroups.map((group, i) => (
+            <article key={i} className="panel stack-card">
               <h3>{group.title}</h3>
               <ul>
                 {group.items.map((item) => (
                   <li key={item.name}>
                     <TechIcon name={item.name} icon={item.icon} tile={item.tile} mark={item.mark} color={item.color} />
-                    <span>{item.name}</span>
+                    <span dir="ltr">{item.name}</span>
                   </li>
                 ))}
               </ul>
@@ -148,18 +156,19 @@ export function Stack() {
 }
 
 export function Timeline() {
+  const { c, t } = useLang();
   return (
     <section className="section" id="experience">
       <div className="container">
         <header className="section-head">
-          <h2>Professional experience timeline</h2>
+          <h2>{t.experienceTitle}</h2>
         </header>
         <ol className="timeline">
-          {milestones.map((item) => (
-            <li key={item.title}>
+          {c.milestones.map((item, i) => (
+            <li key={i}>
               <h3>
                 {item.title}
-                {item.current ? <span className="badge">Current</span> : null}
+                {item.current ? <span className="badge">{t.current}</span> : null}
               </h3>
               <p>{item.body}</p>
             </li>
@@ -171,33 +180,22 @@ export function Timeline() {
 }
 
 export function BlueprintDetail() {
+  const { t } = useLang();
   return (
     <section className="section" id="blueprint">
       <div className="container">
         <header className="section-head left">
-          <p className="eyebrow">Deep dive</p>
-          <h2>Architectural blueprint</h2>
-          <p className="lede">
-            The financial gateway is the reference layout. The same seams show up in the telemetry pipeline, the cache sync bus, and the monolith migration.
-          </p>
+          <p className="eyebrow">{t.deepDiveEyebrow}</p>
+          <h2>{t.deepDiveTitle}</h2>
+          <p className="lede">{t.deepDiveLede}</p>
         </header>
         <div className="blueprint-detail">
-          <article className="panel">
-            <h3>Ingress</h3>
-            <p>Clients hit a thin gateway. Authentication, request limits, and routing stay here so the services behind it can stay stateless.</p>
-          </article>
-          <article className="panel">
-            <h3>Command path</h3>
-            <p>.NET services take writes, publish facts to Kafka, and return once the event is durable. Consumers build the read models at their own pace.</p>
-          </article>
-          <article className="panel">
-            <h3>Read path</h3>
-            <p>Redis sits in front of the hot keys. PostgreSQL remains the system of record when the cache misses or a consumer needs to rebuild.</p>
-          </article>
-          <article className="panel">
-            <h3>Runtime</h3>
-            <p>Docker images ship to Kubernetes. Each service scales on its own replica count, with health checks and a budget for tail latency.</p>
-          </article>
+          {t.deepDive.map((item, i) => (
+            <article className="panel" key={i}>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </article>
+          ))}
         </div>
       </div>
     </section>

@@ -3,19 +3,35 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { nav, profile } from "@/lib/content";
+import { nav } from "@/lib/content";
 import { IconClose, IconMenu, LogoMark } from "./icons";
+import { useLang } from "./LanguageProvider";
 import { ThemeSlider } from "./ThemeSlider";
 
-
-
-/** Section ids on the home page that have a matching nav entry. */
+/** Section ids on the home page that have a matching nav entry (same in every language). */
 const homeSections = nav
   .map((item) => item.href.split("#")[1])
   .filter((id): id is string => Boolean(id));
 
+function LanguageToggle() {
+  const { lang, setLang, t } = useLang();
+  return (
+    <button
+      type="button"
+      className="lang-toggle"
+      onClick={() => setLang(lang === "ar" ? "en" : "ar")}
+      aria-label={t.switchLanguage}
+      title={t.switchLanguage}
+      lang={lang === "ar" ? "en" : "ar"}
+    >
+      {t.languageButton}
+    </button>
+  );
+}
+
 export function Header() {
   const pathname = usePathname();
+  const { c, t } = useLang();
   const [active, setActive] = useState<string>("top");
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -74,7 +90,7 @@ export function Header() {
     return pathname === path || pathname.startsWith(`${path}/`);
   }
 
-  const links = nav.map((item) => {
+  const links = c.nav.map((item) => {
     const hash = item.href.split("#")[1];
     const props = {
       "aria-current": isCurrent(item.href) ? ("page" as const) : undefined,
@@ -96,39 +112,46 @@ export function Header() {
     );
   });
 
-  const themeButton = <ThemeSlider />;
-
   return (
-    <header className={`site-header${scrolled || open ? " is-scrolled" : ""}`}>
-      <div className="container header-bar">
-        <Link className="logo" href="/#top" aria-label={`${profile.name} — home`}>
-          <LogoMark className="logo-mark" />
-          <span className="logo-text">
-            <span className="logo-name">{profile.name}</span>
-            <span className="logo-role">{profile.shortRole}</span>
-          </span>
-        </Link>
-        <nav className="desktop-nav" aria-label="Main">
-          {links}
-        </nav>
-        <div className="header-cta">{themeButton}</div>
-        <div className="header-mobile-actions">
-          {themeButton}
-          <button
-            type="button"
-            className="menu-btn"
-            aria-expanded={open}
-            aria-controls="mobile-nav"
-            aria-label={open ? "Close menu" : "Open menu"}
-            onClick={() => setOpen((v) => !v)}
-          >
-            {open ? <IconClose /> : <IconMenu />}
-          </button>
+    <>
+      <a className="skip-link" href="#content">
+        {t.skipToContent}
+      </a>
+      <header className={`site-header${scrolled || open ? " is-scrolled" : ""}`}>
+        <div className="container header-bar">
+          <Link className="logo" href="/#top" aria-label={`${c.profile.name} — ${t.home}`}>
+            <LogoMark className="logo-mark" />
+            <span className="logo-text">
+              <span className="logo-name">{c.profile.name}</span>
+              <span className="logo-role">{c.profile.shortRole}</span>
+            </span>
+          </Link>
+          <nav className="desktop-nav" aria-label={t.mainNav}>
+            {links}
+          </nav>
+          <div className="header-cta">
+            <LanguageToggle />
+            <ThemeSlider />
+          </div>
+          <div className="header-mobile-actions">
+            <LanguageToggle />
+            <ThemeSlider />
+            <button
+              type="button"
+              className="menu-btn"
+              aria-expanded={open}
+              aria-controls="mobile-nav"
+              aria-label={open ? t.closeMenu : t.openMenu}
+              onClick={() => setOpen((v) => !v)}
+            >
+              {open ? <IconClose /> : <IconMenu />}
+            </button>
+          </div>
         </div>
-      </div>
-      <div id="mobile-nav" className={`mobile-nav${open ? " is-open" : ""}`} hidden={!open}>
-        <nav aria-label="Mobile">{links}</nav>
-      </div>
-    </header>
+        <div id="mobile-nav" className={`mobile-nav${open ? " is-open" : ""}`} hidden={!open}>
+          <nav aria-label={t.mobileNav}>{links}</nav>
+        </div>
+      </header>
+    </>
   );
 }
