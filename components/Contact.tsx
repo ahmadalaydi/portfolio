@@ -110,7 +110,6 @@ export function Contact() {
                 </>
               )}
             </p>
-            <p className="fine-print">{profile.email}</p>
           </form>
         </div>
       </div>
