@@ -3,20 +3,28 @@ export function HeroScene() {
     <div className="scene" aria-hidden="true">
       <div className="scene-orb" />
       <svg className="scene-traces" viewBox="0 0 640 560">
-        <g fill="none" stroke="rgba(110,210,235,.35)" strokeWidth="1.2">
+        {/* Static circuit lines, plus a dashed copy on top that "flows" along them */}
+        <g className="trace-lines">
           <path d="M20 460 H180 V390 H300" />
           <path d="M40 500 H240 V440 H420 V500 H620" />
           <path d="M80 80 H200 V150 H320" />
           <path d="M520 70 H600 V160" />
           <path d="M430 500 H560 V430" />
         </g>
-        <g fill="#7af3ff">
-          <circle cx="180" cy="390" r="3" />
-          <circle cx="300" cy="390" r="3" />
-          <circle cx="240" cy="440" r="3" />
-          <circle cx="420" cy="440" r="3" />
-          <circle cx="200" cy="150" r="3" />
-          <circle cx="560" cy="430" r="3" />
+        <g className="trace-flow">
+          <path d="M20 460 H180 V390 H300" />
+          <path d="M40 500 H240 V440 H420 V500 H620" />
+          <path d="M80 80 H200 V150 H320" />
+          <path d="M520 70 H600 V160" />
+          <path d="M430 500 H560 V430" />
+        </g>
+        <g className="trace-nodes">
+          <circle cx="180" cy="390" r="3.5" />
+          <circle cx="300" cy="390" r="3.5" />
+          <circle cx="240" cy="440" r="3.5" />
+          <circle cx="420" cy="440" r="3.5" />
+          <circle cx="200" cy="150" r="3.5" />
+          <circle cx="560" cy="430" r="3.5" />
         </g>
       </svg>
 
@@ -42,16 +50,16 @@ export function HeroScene() {
               </feMerge>
             </filter>
           </defs>
-          <g filter="url(#cloudGlow)" fill="rgba(80,220,255,.08)" stroke="#9af6ff" strokeWidth="1.4">
+          <g className="cloud-shape" filter="url(#cloudGlow)">
             <ellipse cx="140" cy="78" rx="62" ry="46" />
             <ellipse cx="92" cy="92" rx="48" ry="36" />
             <ellipse cx="188" cy="94" rx="50" ry="34" />
           </g>
-          <g stroke="#b8fbff" strokeWidth="1" opacity=".8">
-            <path d="M70 96 108 70 140 96 176 68 214 98" fill="none" />
-            <path d="M108 70 116 112M140 96V124M176 68 168 116" fill="none" />
+          <g className="cloud-links">
+            <path d="M70 96 108 70 140 96 176 68 214 98" />
+            <path d="M108 70 116 112M140 96V124M176 68 168 116" />
           </g>
-          <g fill="#e8fdff">
+          <g className="cloud-nodes">
             <circle cx="108" cy="70" r="3.5" />
             <circle cx="140" cy="96" r="3.5" />
             <circle cx="176" cy="68" r="3.5" />
@@ -61,7 +69,7 @@ export function HeroScene() {
         </svg>
         <div className="rack">
           {[0, 1, 2].map((unit) => (
-            <div className="unit" key={unit}>
+            <div className="unit" key={unit} style={{ ["--i" as string]: unit }}>
               <span className="bays">
                 <i />
                 <i />
@@ -82,7 +90,9 @@ export function HeroScene() {
           <span>Hit rate</span>
           <strong>98.6%</strong>
         </div>
-        <div className="hit-bar" />
+        <div className="hit-track">
+          <div className="hit-bar" />
+        </div>
       </article>
 
       <ul className="status-row">
@@ -98,10 +108,13 @@ export function HeroScene() {
 function ClusterMini() {
   return (
     <svg viewBox="0 0 120 56" className="mini-cluster">
-      <path d="M18 28h28M74 28h28M60 16v24" stroke="#7eefff" strokeWidth="1.4" />
-      <rect x="4" y="16" width="22" height="24" rx="5" fill="none" stroke="#7eefff" />
-      <circle cx="60" cy="28" r="10" fill="none" stroke="#9af7ff" />
-      <rect x="94" y="16" width="22" height="24" rx="5" fill="none" stroke="#7eefff" />
+      <path className="mini-link" d="M26 28h24M70 28h24" />
+      <rect className="mini-node" x="4" y="16" width="22" height="24" rx="5" />
+      <circle className="mini-hub" cx="60" cy="28" r="10" />
+      <rect className="mini-node" x="94" y="16" width="22" height="24" rx="5" />
+      {/* Packets travelling between services */}
+      <circle className="mini-packet" r="2.6" cx="26" cy="28" />
+      <circle className="mini-packet mini-packet-back" r="2.6" cx="94" cy="28" />
     </svg>
   );
 }
@@ -109,7 +122,8 @@ function ClusterMini() {
 function MiniSpark() {
   return (
     <svg viewBox="0 0 140 36" className="mini-spark">
-      <path d="M2 28 C 24 26, 32 10, 52 12 S 84 30, 138 6" fill="none" stroke="#8ef6ff" strokeWidth="2" />
+      <path className="spark-path" d="M2 28 C 24 26, 32 10, 52 12 S 84 30, 138 6" />
+      <circle className="spark-head" r="3.2" />
     </svg>
   );
 }

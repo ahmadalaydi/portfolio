@@ -1249,3 +1249,164 @@ html[data-theme="light"] .desktop-nav a[aria-current="page"] { box-shadow: none;
 html[data-theme="light"] .form-status.is-ok { color: #12884a; }
 html[data-theme="light"] .form-status.is-error { color: #c62828; }
 .btn:disabled { opacity: .7; cursor: progress; transform: none; }
+
+/* ───────────── Hero scene: theme colours + livelier motion ───────────── */
+.scene {
+  --sc-line: rgba(110, 210, 235, .38);
+  --sc-flow: #7af3ff;
+  --sc-node: #7af3ff;
+  --sc-cloud-fill: rgba(80, 220, 255, .10);
+  --sc-cloud-stroke: #9af6ff;
+  --sc-cloud-link: #b8fbff;
+  --sc-cloud-node: #e8fdff;
+  --sc-mini: #7eefff;
+}
+html[data-theme="light"] .scene {
+  --sc-line: rgba(0, 110, 170, .30);
+  --sc-flow: #0088cc;
+  --sc-node: #0088cc;
+  --sc-cloud-fill: rgba(0, 140, 210, .10);
+  --sc-cloud-stroke: #1a9fd8;
+  --sc-cloud-link: #2b8fc4;
+  --sc-cloud-node: #0077b6;
+  --sc-mini: #0088cc;
+}
+
+/* Circuit traces with data flowing along them */
+.trace-lines path { fill: none; stroke: var(--sc-line); stroke-width: 1.3; }
+.trace-flow path {
+  fill: none;
+  stroke: var(--sc-flow);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 18 140;
+  animation: trace-flow 3.2s linear infinite;
+  filter: drop-shadow(0 0 4px var(--sc-flow));
+}
+.trace-flow path:nth-child(2) { animation-duration: 4.2s; animation-delay: -1.2s; }
+.trace-flow path:nth-child(3) { animation-delay: -.6s; }
+.trace-flow path:nth-child(4) { animation-duration: 2.4s; animation-delay: -1.8s; }
+.trace-flow path:nth-child(5) { animation-duration: 2.8s; animation-delay: -.9s; }
+@keyframes trace-flow { from { stroke-dashoffset: 158; } to { stroke-dashoffset: 0; } }
+.trace-nodes circle { fill: var(--sc-node); transform-box: fill-box; transform-origin: center; animation: node-pulse 2.4s ease-in-out infinite; }
+.trace-nodes circle:nth-child(2n) { animation-delay: -1.2s; }
+.trace-nodes circle:nth-child(3n) { animation-delay: -.6s; }
+@keyframes node-pulse { 50% { transform: scale(1.8); opacity: .55; } }
+
+/* Cloud: breathing glow, twinkling nodes */
+.cloud-shape { fill: var(--sc-cloud-fill); stroke: var(--sc-cloud-stroke); stroke-width: 1.5; }
+.cloud-links path { fill: none; stroke: var(--sc-cloud-link); stroke-width: 1.1; opacity: .85; }
+.cloud-nodes circle { fill: var(--sc-cloud-node); transform-box: fill-box; transform-origin: center; animation: node-pulse 1.8s ease-in-out infinite; }
+.cloud-nodes circle:nth-child(2) { animation-delay: -.4s; }
+.cloud-nodes circle:nth-child(3) { animation-delay: -.8s; }
+.cloud-nodes circle:nth-child(4) { animation-delay: -1.2s; }
+.cloud { animation: cloud-breathe 4s ease-in-out infinite; }
+@keyframes cloud-breathe {
+  50% { transform: scale(1.06); filter: drop-shadow(0 0 18px var(--sc-flow)); }
+}
+.scene-orb { animation: orb-breathe 5s ease-in-out infinite; }
+@keyframes orb-breathe { 50% { transform: scale(1.18); opacity: .7; } }
+
+/* Bigger, more visible float */
+@keyframes float-y2 { 50% { translate: 0 -16px; } }
+.rig { animation: float-y2 5s ease-in-out infinite; }
+.chip { animation: float-y2 6s ease-in-out infinite; }
+.chip-bus { animation-delay: -2s; }
+.chip-redis { animation-delay: -4s; }
+
+/* Server units: bays light up in sequence, vents scroll, LEDs blink */
+.bays i { animation: bay-blink 2.4s ease-in-out infinite; }
+.bays i:nth-child(2) { animation-delay: .2s; }
+.bays i:nth-child(3) { animation-delay: .4s; }
+.bays i:nth-child(4) { animation-delay: .6s; }
+.unit:nth-child(2) .bays i { animation-delay: .8s; }
+.unit:nth-child(3) .bays i { animation-delay: 1.6s; }
+@keyframes bay-blink { 0%, 70%, 100% { filter: none; } 35% { filter: brightness(1.9) saturate(1.4); } }
+.vent { background-size: 16px 100%; animation: vent-scroll 1.2s linear infinite; }
+@keyframes vent-scroll { to { background-position: 16px 0; } }
+.led { animation: led-blink 1.1s steps(2, jump-none) infinite; }
+.unit:nth-child(2) .led { animation-delay: -.4s; }
+.unit:nth-child(3) .led { animation-delay: -.8s; }
+
+/* Microservices mini-diagram: packets shuttle between nodes */
+.mini-link { stroke: var(--sc-mini); stroke-width: 1.4; }
+.mini-node, .mini-hub { fill: none; stroke: var(--sc-mini); stroke-width: 1.3; }
+.mini-hub { transform-box: fill-box; transform-origin: center; animation: node-pulse 2s ease-in-out infinite; }
+.mini-packet { fill: var(--sc-flow); animation: packet 2s ease-in-out infinite; }
+.mini-packet-back { animation-name: packet-back; animation-delay: -1s; }
+@keyframes packet { 0% { transform: translateX(0); opacity: 0; } 15%, 85% { opacity: 1; } 100% { transform: translateX(68px); opacity: 0; } }
+@keyframes packet-back { 0% { transform: translateX(0); opacity: 0; } 15%, 85% { opacity: 1; } 100% { transform: translateX(-68px); opacity: 0; } }
+
+/* Event-bus line: a glowing packet travels along it */
+.spark-path { fill: none; stroke: var(--sc-flow); stroke-width: 2.2; stroke-linecap: round; opacity: .75; }
+.spark-head {
+  fill: var(--sc-flow);
+  offset-path: path('M2 28 C 24 26, 32 10, 52 12 S 84 30, 138 6');
+  offset-rotate: 0deg;
+  animation: spark-travel 2.6s ease-in-out infinite;
+  filter: drop-shadow(0 0 4px var(--sc-flow));
+}
+@keyframes spark-travel { 0% { offset-distance: 0%; opacity: 0; } 10%, 90% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+
+/* Cache hit-rate bar fills up with a shimmer */
+.hit-track { margin-top: 8px; height: 6px; border-radius: 99px; background: rgba(155, 255, 176, .12); overflow: hidden; }
+.hit-track .hit-bar {
+  margin: 0;
+  height: 100%;
+  width: 98.6%;
+  position: relative;
+  overflow: hidden;
+  transform-origin: left;
+  animation: bar-fill 4s cubic-bezier(.2, .7, .2, 1) infinite;
+}
+.hit-track .hit-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .7), transparent);
+  translate: -100% 0;
+  animation: shimmer 2s ease-in-out infinite;
+}
+@keyframes bar-fill { 0% { transform: scaleX(.15); } 35%, 100% { transform: scaleX(1); } }
+@keyframes shimmer { to { translate: 100% 0; } }
+
+/* Status pills: every dot pulses */
+.status-row .dot { animation: dot-ring 2.2s ease-out infinite; }
+.status-row li:nth-child(2) .dot { animation-delay: .4s; }
+.status-row li:nth-child(3) .dot { animation-delay: .8s; }
+.status-row li:nth-child(4) .dot { animation-delay: 1.2s; }
+@keyframes dot-ring {
+  0% { box-shadow: 0 0 0 0 var(--sc-flow); }
+  100% { box-shadow: 0 0 0 7px transparent; }
+}
+
+/* ── Light theme: crisper cards and readable colours ── */
+html[data-theme="light"] .chip {
+  background: rgba(255, 255, 255, .92);
+  border: 1px solid rgba(0, 110, 170, .22);
+  box-shadow: 0 18px 40px rgba(20, 70, 110, .14), 0 2px 6px rgba(20, 70, 110, .06);
+}
+html[data-theme="light"] .chip strong { color: #0d1b28; }
+html[data-theme="light"] .chip-kicker { color: #0068a8; font-weight: 600; }
+html[data-theme="light"] .hit { color: #3c5568; }
+html[data-theme="light"] .hit strong { color: #0f8a46; }
+html[data-theme="light"] .hit-track { background: rgba(15, 138, 70, .12); }
+html[data-theme="light"] .hit-track .hit-bar { background: linear-gradient(90deg, #0f8a46, #34c77b); }
+html[data-theme="light"] .unit {
+  background: linear-gradient(180deg, #ffffff, #e3f1f9);
+  border: 1px solid rgba(0, 110, 170, .32);
+  box-shadow: 0 8px 22px rgba(0, 100, 160, .14), inset 0 1px 0 #fff;
+}
+html[data-theme="light"] .bays i { background: linear-gradient(180deg, #59b6e6, #2a86c2); }
+html[data-theme="light"] .vent { background-image: repeating-linear-gradient(90deg, rgba(0, 110, 170, .35) 0 4px, transparent 4px 8px); }
+html[data-theme="light"] .led { background: #12b35c; box-shadow: 0 0 8px rgba(18, 179, 92, .7); }
+html[data-theme="light"] .rig-shadow { background: radial-gradient(ellipse, rgba(0, 120, 190, .28), transparent 70%); }
+html[data-theme="light"] .scene-orb { background: radial-gradient(circle, rgba(0, 150, 220, .18), transparent 68%); }
+html[data-theme="light"] .status-row li {
+  background: rgba(255, 255, 255, .92);
+  border: 1px solid rgba(0, 110, 170, .2);
+  color: #2a4255;
+  box-shadow: 0 4px 12px rgba(20, 70, 110, .08);
+}
+html[data-theme="light"] .dot { background: #0088cc; }
+html[data-theme="light"] .dot-live { background: #12b35c; box-shadow: 0 0 8px rgba(18, 179, 92, .7); }
