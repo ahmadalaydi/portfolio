@@ -1239,3 +1239,13 @@ html[data-theme="light"] .desktop-nav a[aria-current="page"] { box-shadow: none;
   body::before, .site-header, .site-footer, .no-print, .skip-link { display: none !important; }
   .cv, .cv * { color: #14202b !important; background: transparent !important; box-shadow: none !important; }
 }
+
+/* Contact form result message */
+.form-status { min-height: 1.4em; font-size: 14px; font-weight: 600; }
+.form-status:empty { display: none; }
+.form-status.is-ok { color: #2fbf71; }
+.form-status.is-error { color: #ff7a7a; }
+.form-status a { color: inherit; }
+html[data-theme="light"] .form-status.is-ok { color: #12884a; }
+html[data-theme="light"] .form-status.is-error { color: #c62828; }
+.btn:disabled { opacity: .7; cursor: progress; transform: none; }
