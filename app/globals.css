@@ -1625,3 +1625,44 @@ html[data-theme="light"] .theme-toggle { background: #fff; border-color: rgba(0,
 /* Contact heading: tighter lines and a gap before the description */
 .contact-banner h2 { line-height: 1.12; margin-bottom: 14px; }
 .contact-banner .lede { line-height: 1.6; }
+
+/* Buttons: readable text on the primary fill; ghost button lights up on hover */
+html[data-theme="light"] a.btn.btn-primary, html[data-theme="light"] .btn.btn-primary * { color: #ffffff; }
+html:not([data-theme="light"]) a.btn.btn-primary, html:not([data-theme="light"]) .btn.btn-primary * { color: #03202d; }
+.btn.btn-ghost:hover { color: var(--cyan); border-color: var(--cyan); }
+html[data-theme="light"] .btn.btn-ghost:hover { color: #005891; border-color: #006ca8; background: rgba(0, 108, 168, 0.08); }
+
+
+/* Ghost button: clearly visible border in every theme */
+.btn.btn-ghost { border: 1px solid rgba(190, 225, 240, 0.4); }
+html[data-theme="light"] .btn.btn-ghost { border: 1px solid rgba(0, 88, 145, 0.4); background: #ffffff; }
+
+/* Hero rack (dark theme): same solid blue bays as the light theme, so the blink flashes cyan */
+html:not([data-theme="light"]) .bays i { background: linear-gradient(180deg, #4fb4e6, #1f74a8); }
+
+/* Hero rack: calmer bays that sit in the scene's blue palette; softer blink */
+html:not([data-theme="light"]) .bays i { background: linear-gradient(180deg, rgba(96, 190, 225, 0.55), rgba(30, 100, 140, 0.55)); border: 1px solid rgba(140, 220, 245, 0.18); }
+html[data-theme="light"] .bays i { background: linear-gradient(180deg, #8cc9e8, #5aa6d2); border: 1px solid rgba(0, 108, 168, 0.12); }
+@keyframes bay-blink { 0%, 70%, 100% { filter: none; } 35% { filter: brightness(1.35) saturate(1.1); } }
+
+/* Hero scene: one palette — every accent (LEDs, live dot, hit rate) uses the scene's cyan/blue
+   instead of a separate green, and the bays share the cloud's tint. */
+html:not([data-theme="light"]) .led,
+html:not([data-theme="light"]) .dot-live { background: #8ef6ff; box-shadow: 0 0 10px rgba(110, 235, 255, .8); }
+html:not([data-theme="light"]) .hit strong { color: #8ef6ff; }
+html:not([data-theme="light"]) .hit-track { background: rgba(110, 235, 255, .12); }
+html:not([data-theme="light"]) .hit-track .hit-bar { background: linear-gradient(90deg, #1f8fb8, #8ef6ff); }
+html:not([data-theme="light"]) .bays i { background: linear-gradient(180deg, rgba(110, 220, 245, .42), rgba(40, 130, 170, .42)); border: 1px solid rgba(140, 230, 250, .22); }
+
+html[data-theme="light"] .led,
+html[data-theme="light"] .dot-live { background: #0a8fd0; box-shadow: 0 0 8px rgba(10, 143, 208, .6); }
+html[data-theme="light"] .hit strong { color: #005891; }
+html[data-theme="light"] .hit-track { background: rgba(0, 108, 168, .12); }
+html[data-theme="light"] .hit-track .hit-bar { background: linear-gradient(90deg, #006ca8, #4fb6e6); }
+html[data-theme="light"] .bays i { background: linear-gradient(180deg, #9fd3ee, #6cb2da); border: 1px solid rgba(0, 108, 168, .14); }
+
+/* Contact links: same look and hover as the "View Case Studies" ghost button */
+.contact-alt .icon-btn { border: 1px solid rgba(190, 225, 240, 0.4); transition: transform .2s ease, color .3s ease, border-color .3s ease, background .3s ease; }
+.contact-alt .icon-btn:hover { color: var(--cyan); border-color: var(--cyan); transform: translateY(-2px); }
+html[data-theme="light"] .contact-alt .icon-btn { border: 1px solid rgba(0, 88, 145, 0.4); background: #ffffff; color: var(--ink); }
+html[data-theme="light"] .contact-alt .icon-btn:hover { color: #005891; border-color: #006ca8; background: rgba(0, 108, 168, 0.08); }
