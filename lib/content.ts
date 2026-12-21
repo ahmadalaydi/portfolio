@@ -105,7 +105,7 @@ export const caseStudies: CaseStudy[] = [
     visual: "gateway",
     metrics: [
       { value: "99.998%", label: "Uptime" },
-      { value: "38ms", label: "p99 Latency" },
+      { value: "38ms", label: "Latency" },
       { value: "12K", label: "Req/Sec" },
       { value: "Zero", label: "Data Loss" },
     ],

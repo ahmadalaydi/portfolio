@@ -1617,3 +1617,11 @@ html[dir="rtl"] .blueprint-readout dt, html[dir="rtl"] .blueprint-readout dd { t
 .theme-toggle:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 .theme-toggle svg { width: 22px; height: 22px; display: block; }
 html[data-theme="light"] .theme-toggle { background: #fff; border-color: rgba(0, 80, 140, .2); }
+
+/* Language button: same round shape as the theme button, glyph optically centred */
+.lang-toggle { display: inline-grid; place-items: center; width: 40px; min-width: 40px; height: 40px; padding: 0; line-height: 1; border-radius: 50%; }
+.lang-toggle:lang(ar) { line-height: 1; padding-bottom: 4px; }
+
+/* Contact heading: tighter lines and a gap before the description */
+.contact-banner h2 { line-height: 1.12; margin-bottom: 14px; }
+.contact-banner .lede { line-height: 1.6; }
