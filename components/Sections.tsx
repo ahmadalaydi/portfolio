@@ -168,7 +168,8 @@ export function Timeline() {
             <li key={i}>
               <h3>
                 {item.title}
-                {item.current ? <span className="badge">{t.current}</span> : null}
+                {/* "Currently" badge hidden for now — kept for possible reuse.
+                {item.current ? <span className="badge">{t.current}</span> : null} */}
               </h3>
               <p>{item.body}</p>
             </li>
